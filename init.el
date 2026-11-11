@@ -19,6 +19,7 @@
 (setq x-super-keysym 'alt) ; Set Windows/Super key to Alt
 
 ; package and use-package
+(require 'package)
 (add-to-list 'package-archives
              '("melpa stable" . "https://stable.melpa.org/packages/") t)
 
@@ -197,9 +198,7 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(custom-enabled-themes '(tango-dark))
- '(package-selected-packages
-   '(ace-window ag csv-mode ess flycheck flycheck-yamllint magit markdown-mode projectile
-		python-black python-mode sphinx-doc use-package which-key yaml-mode))
+ '(package-selected-packages nil)
  '(warning-suppress-types '((native-compiler))))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
