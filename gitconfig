@@ -1,0 +1,12 @@
+[core]
+excludesfile=~/.gitignore
+
+[pull]
+rebase=false
+
+[push]
+default=current
+
+[user]
+email = ybendana@foo.com
+name = Yuri Bendana
