@@ -16,6 +16,8 @@
 (global-set-key (kbd "\C-c f") 'recentf-open-files)
 (global-set-key (kbd "\C-c g") 'revert-buffer)
 (global-set-key (kbd "\C-z") 'set-mark-command); Needed for Powershell
+(setq ns-command-modifier 'meta) ; GNUstep/macOS
+(setq ns-right-command-modifier 'meta)
 (setq x-super-keysym 'alt) ; Set Windows/Super key to Alt
 
 ; package and use-package
