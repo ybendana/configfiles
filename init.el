@@ -1,38 +1,40 @@
-; Set variables
+;; -*- lexical-binding: t; -*-
+
+;; Set variables
 (column-number-mode t)
 (global-eldoc-mode -1)
 (global-font-lock-mode 1) ; Enable syntax highlighting
 (set-fill-column 88)
-;(scroll-bar-mode nil)
+;;(scroll-bar-mode nil)
 (show-paren-mode t)
-;(tool-bar-mode nil)
+;;(tool-bar-mode nil)
 
-; Set load path and hooks
+;; Set load path and hooks
 (add-to-list 'load-path "~/.emacs.d/lisp")
 (add-hook 'text-mode-hook 'turn-on-auto-fill)
 (add-hook 'html-mode-hook 'turn-off-auto-fill)
 
-; Key bindings
+;; Key bindings
 (global-set-key (kbd "\C-c f") 'recentf-open-files)
 (global-set-key (kbd "\C-c g") 'revert-buffer)
-(global-set-key (kbd "\C-z") 'set-mark-command); Needed for Powershell
-(setq ns-command-modifier 'meta) ; GNUstep/macOS
+(global-set-key (kbd "\C-z") 'set-mark-command);; Needed for Powershell
+(setq ns-command-modifier 'meta) ;; GNUstep/macOS
 (setq ns-right-command-modifier 'meta)
-(setq x-super-keysym 'alt) ; Set Windows/Super key to Alt
+(setq x-super-keysym 'alt) ;; Set Windows/Super key to Alt
 
-; package and use-package
+;; package and use-package
 (require 'package)
 (add-to-list 'package-archives
              '("melpa stable" . "https://stable.melpa.org/packages/") t)
 
-; ace-window
+;; ace-window
 (use-package ace-window
   :ensure t
   :init
   (global-set-key (kbd "M-o") 'ace-window)
   )
 
-; ag silver searcher
+;; ag silver searcher
 (use-package ag
   :ensure t
   )
@@ -46,7 +48,14 @@
     "Major mode for editing comma-separated value files." t)
   )
 
-; Eglot
+;; dired fix for Mac
+(use-package dired
+  :defer t
+  :config
+  (when (and (eq system-type 'darwin) (executable-find "gls"))
+    (setq insert-directory-program "gls")))
+
+;; Eglot
 (require 'eglot)
 (add-hook 'python-mode-hook 'eglot-ensure)
 (add-to-list 'eglot-stay-out-of 'flymake)
@@ -63,17 +72,17 @@
   :init
   )
 
-; Flycheck YAML Lint
+;; Flycheck YAML Lint
 (use-package flycheck-yamllint
   :ensure t
   :after flycheck
   :hook (flycheck-mode . flycheck-yamllint-setup)
   )
 
-; Flymake
+;; Flymake
 (setq python-flymake-command '("ruff" "--quiet" "--stdin-filename=stdin" "-"))
 
-; Groovy
+;; Groovy
 (use-package groovy-mode
   :ensure t
   :init
@@ -84,7 +93,7 @@
               (setq tab-width 4)))
   )
 
-; Interactively Do Things
+;; Interactively Do Things
 (require 'ido)
 (ido-mode t)
 (ido-everywhere 1)
@@ -102,12 +111,12 @@
   (setq indent-tabs-mode nil))
 (add-hook 'js-mode-hook 'my-js-mode-hook)
 
-; Magit
+;; Magit
 (use-package magit
   :ensure t
   )
 
-; Markdown
+;; Markdown
 (use-package markdown-mode
   :ensure t
   :init
@@ -167,29 +176,29 @@
 (setq-default save-place t)
 (setq save-place-file (concat user-emacs-directory "places"))
 
-; Snakemake
+;; Snakemake
 (use-package snakemake-mode
   :ensure t
   )
 
-; sphinx-doc
+;; sphinx-doc
 (use-package sphinx-doc
   :ensure t
   :hook (python-mode . sphinx-doc-mode)
   )
 
-; Uniquely named buffers
+;; Uniquely named buffers
 (setq uniquify-buffer-name-style 'forward)
 (require 'uniquify)
 
-; which-key
+;; which-key
 (use-package which-key
   :ensure t
   :init
   (which-key-mode)
   )
 
-; yaml-mode
+;; yaml-mode
 (use-package yaml-mode
   :ensure t
   )
